@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1
+
+- Fix the `better-auth` peer range. 0.1.0 shipped with an exact `1.7.0`, so
+  npm refused to install it beside any other `better-auth` version. It is now
+  `>=1.7.0 <2`, as documented.
+
 ## 0.1.0
 
 First release.

@@ -1,6 +1,6 @@
 {
   "name": "better-auth-oauth-forward-proxy",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Better Auth plugin: production forwards the OAuth callback to the preview that started the flow, which does its own token exchange.",
   "type": "module",
   "main": "./dist/index.js",
@@ -19,8 +19,9 @@
     "build": "rm -rf dist && tsc -p tsconfig.build.json",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "bun test",
-    "prepublishOnly": "bun run typecheck && bun test && bun run build && bun run test:require",
-    "test:require": "node -e \"const m = require('./dist/index.js'); if (typeof m.oAuthForwardProxy !== 'function' || m.oAuthProxy !== m.oAuthForwardProxy) { console.error('require() smoke test failed'); process.exit(1) } console.log('require() ok')\""
+    "prepublishOnly": "bun run test:peer && bun run typecheck && bun test && bun run build && bun run test:require",
+    "test:require": "node -e \"const m = require('./dist/index.js'); if (typeof m.oAuthForwardProxy !== 'function' || m.oAuthProxy !== m.oAuthForwardProxy) { console.error('require() smoke test failed'); process.exit(1) } console.log('require() ok')\"",
+    "test:peer": "node -e \"const r = require(\\\"./package.json\\\").peerDependencies[\\\"better-auth\\\"]; if (r !== \\\">=1.7.0 <2\\\") { console.error(\\\"peerDependencies.better-auth is \\\" + JSON.stringify(r) + \\\", expected >=1.7.0 <2\\\"); process.exit(1) } console.log(\\\"peer range ok\\\")\""
   },
   "repository": {
     "type": "git",
@@ -44,7 +45,7 @@
     "node": "^20.19.0 || >=22.12.0"
   },
   "peerDependencies": {
-    "better-auth": "1.7.0"
+    "better-auth": ">=1.7.0 <2"
   },
   "devDependencies": {
     "@types/bun": "^1.4.5",

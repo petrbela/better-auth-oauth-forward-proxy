@@ -21,6 +21,8 @@ jobs:
         with:
           bun-version: '1.4.0'
 
+      - run: bun run test:peer
+
       - name: Install (locked)
         if: matrix.better-auth == 'locked'
         run: bun install --frozen-lockfile
@@ -41,3 +43,13 @@ jobs:
         with:
           node-version: '20.19.0'
       - run: bun run test:require
+
+      # npm, unlike bun, refuses a peer conflict. Install the packed tarball
+      # beside this leg's better-auth the way a user would.
+      - name: npm install of the packed tarball
+        run: |
+          npm pack --pack-destination "$RUNNER_TEMP"
+          version=$(node -p "require('./node_modules/better-auth/package.json').version")
+          mkdir "$RUNNER_TEMP/consumer" && cd "$RUNNER_TEMP/consumer"
+          npm init -y > /dev/null
+          npm install "$RUNNER_TEMP"/better-auth-oauth-forward-proxy-*.tgz "better-auth@$version"
